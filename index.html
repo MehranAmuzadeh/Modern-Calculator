@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        .calculator {
+            border: 2px solid gray;
+            box-shadow: 0 0 4px 4px rgb(to left top yellow, to right bottom red);
+            padding: 10px;
+            border-radius: 20px;
+            width: 200px;
+            height: 300px;
+            /* margin: auto auto; */
+            place-self: center;
+            background: linear-gradient(135deg, green, black);
+        }
+
+        body {
+            height: 99vh;
+            background: linear-gradient(to bottom left, green, black);
+        }
+
+        .button {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: chartreuse;
+            border: none;
+            transition: .3s ease;
+            outline: none;
+
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            grid-template-rows: repeat(4, 40px);
+            padding: 25px 6px;
+            gap: 10px;
+        }
+
+        .button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 2px 2px gold;
+        }
+
+        .result {
+            width: 190px;
+            height: 40px;
+            border-radius: 10px;
+            padding-bottom: 20px;
+            background-color: white;
+            font-size: 30px;
+            padding: 5px;
+            caret-color: transparent;
+            position: relative;
+            border: none;
+            outline: none;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div class="calculator" id='calculator'>
+        <div class="input" id='input'>
+            <input type="text" class="result" id="result">
+        </div>
+        <div class="buttons" id="buttons">
+            <button class="button" id='button'>1</button>
+            <button class="button" id='button'>2</button>
+            <button class="button" id='button'>3</button>
+            <button class="button" id='plus'>+</button>
+            <button class="button" id='button'>4</button>
+            <button class="button" id='button'>5</button>
+            <button class="button" id='button'>6</button>
+            <button class="button" id='minus'>-</button>
+            <button class="button" id='button'>7</button>
+            <button class="button" id='button'>8</button>
+            <button class="button" id='button'>9</button>
+            <button class="button" id='multiply'>*</button>
+            <button class="button" id='equls'>=</button>
+            <button class="button" id='button'>0</button>
+            <button class="button" id='dividedBy'>/</button>
+            <button class="button" id='del'>DEL</button>
+        </div>
+    </div>
+    <script>
+        const Result = document.getElementById('result');
+        // const One = document.getElementById('one');
+        // const Two = document.getElementById('two');
+        // const Three = document.getElementById('three');
+        // const Four = document.getElementById('four');
+        // const Five = document.getElementById('five');
+        // const Six = document.getElementById('six');
+        // const Seven = document.getElementById('seven');
+        // const Eight = document.getElementById('eight');
+        // const Nine = document.getElementById('nine');
+        // const Zero = document.getElementById('zero');
+        const Plus = document.getElementById('plus');
+        const Minus = document.getElementById('minus');
+        const DividedBy = document.getElementById('dividedBy');
+        const Equls = document.getElementById('equls');
+        const Multiply = document.getElementById('multiply');
+        const Del = document.getElementById('del');
+
+        const Button = document.getElementById('button');
+        document.querySelectorAll('.button').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const val = this.textContent.trim()
+
+                if (val === 'DEL') {
+                    Result.value = Result.value.slice(0, -1)
+                }
+
+                else if (val === '=') {
+                    try {
+                        Result.value = eval(Result.value)
+                    } catch (error) {
+                        Result.value = 'error'
+
+                    }
+                }
+                else {
+                    Result.value += val
+
+                }
+            })
+
+        });
+    </script>
+</body>
+
+</html>
